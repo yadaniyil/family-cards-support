@@ -16,11 +16,11 @@
 <p>This policy covers Family Cards on iPhone and iPad, from the App Store, and Family Cards on Android, whose purchases go through Google Play. Both work the same way. Where the Android app is different, the <a href="#android">Android section</a> says so.</p>
 
 <div class="note">
-  <strong>The short version:</strong> everything you type into Family Cards stays on your device. The game sends no names, no answers, and no scores anywhere. It does send crash reports and counts of what gets tapped, tied to a random ID for your copy of the app, not to you. Apple or Google Play handles payments, and RevenueCat keeps a record of which decks were bought. No ads, no tracking, no accounts.
+  <strong>The short version:</strong> everything you type into Family Cards stays on your device. The game sends no names and no answers anywhere. It does send crash reports and counts of what happens in the game, like how many guesses were right, tied to a random ID for your copy of the app, not to you. Apple or Google Play handles payments, and RevenueCat keeps a record of which decks were bought. No ads, no tracking, no accounts.
 </div>
 
 <h2>What stays on your device</h2>
-<p>All of this is stored only on your device, and none of it ever leaves it:</p>
+<p>All of this is stored only on your device. No name or answer in it ever leaves it. PostHog gets only a few numbers and choices from it, never a name: how many guesses were right, how many players are marked as kids, and settings like the game length, the language or the reminder's hour (see <a href="#posthog">PostHog</a> below).</p>
 <ul>
   <li>Player names and the animal emoji you pick for each player</li>
   <li>Scores and round results</li>
@@ -42,8 +42,8 @@
 <h3>Sentry — crash reports</h3>
 <p>If the app crashes or hits an error, Sentry receives a technical report: what went wrong and where in the code, the app version, your iOS version, your device model, a few device facts such as free memory and language, the last few steps before the problem (for example which screen was open, or that a button was tapped), and your app's random ID. It never includes what anyone typed. This is used only to fix bugs. Sentry is set not to keep your IP address or your location. Sentry stores this data in the European Union. Their privacy policy is at <a href="https://sentry.io/privacy/" rel="noopener">sentry.io/privacy</a>.</p>
 
-<h3>PostHog — usage counts</h3>
-<p>PostHog receives events such as “a game was started”, “a round finished”, “the deck picker button was tapped”, “a card got a 👍 or 👎”, or “a deck was bought”, along with counts like how many players were in the game and how many rounds it ran. An event can say which deck and which card it was about, but never a name or an answer. It is used to see which parts of the game people actually use, which cards work, and which question decks to build next.</p>
+<h3 id="posthog">PostHog — usage counts</h3>
+<p>PostHog receives events such as “a game was started”, “a round finished”, “the deck picker button was tapped”, “a card got a 👍 or 👎”, or “a deck was bought”, along with counts like how many players were in the game, how many of them are marked as kids, and how many rounds it ran. A finished game or round also says how many guesses were right out of how many, and whether one player won or there was a tie; that is the family's score as numbers, never who scored. Some events carry a setting you chose: the game length, the app language, or, when you turn Tonight's card on, its hour and how many days a week. An event can say which deck and which card it was about, but never a name or an answer. It is used to see which parts of the game people actually use, which cards work, and which question decks to build next.</p>
 <p>Every event carries your app's random ID and the time it happened, so events from one copy of the app can be put in order and matched with a crash report. Events also carry two counters that keep them in order (which time the app was opened, and the step within that time), and basic facts like the app version, iOS version, device model, screen size, language, time zone and whether the device is on Wi‑Fi. It never gets a name, an answer, or anything you typed.</p>
 <p>PostHog is set not to keep your IP address and not to work out your location from it, and it makes no profile of you. PostHog stores this data in the European Union (Frankfurt, Germany) and keeps it for one year. Their privacy policy is at <a href="https://posthog.com/privacy" rel="noopener">posthog.com/privacy</a>.</p>
 
@@ -94,7 +94,7 @@
 <p>Family Cards is made for families to play together, and children are expected to use it. The app never asks anyone, of any age, for personal information, and nothing typed in the game leaves the device. There is no chat, no messaging, no user accounts, no user-generated content that leaves the device, and no way for anyone outside the room to contact a player through the game. Purchases go through Apple or Google Play, so their parental controls, like Ask to Buy, work as usual.</p>
 
 <h2>Your rights</h2>
-<p>Player names, scores and everything else in the game live only on your device. To remove them, delete the app.</p>
+<p>Player names, scores and everything else in the game are stored only on your device. To remove them, delete the app. The counts PostHog already has, like a game's number of right guesses, stay under your app's random ID (below).</p>
 <p>Crash reports and usage counts are tied to your app's random ID, not to you, and we never look them up by your name or email. Deleting the app deletes the ID.</p>
 <p>For your purchase record, email us your RevenueCat customer ID (Send feedback adds it for you). We can tell you what is stored under it, or delete it. Deleting it does not take away decks you bought: Restore purchases brings them back from Apple or Google Play.</p>
 <p>We keep your emails only as long as we need them to help you. Ask, and we will delete them.</p>
