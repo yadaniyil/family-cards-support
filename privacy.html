@@ -13,8 +13,10 @@
   <p class="sub">Family Cards: Question Game — last updated 19 December 2026</p>
 </header>
 
+<p>This policy covers Family Cards on iPhone and iPad, from the App Store, and Family Cards on Android, whose purchases go through Google Play. Both work the same way. Where the Android app is different, the <a href="#android">Android section</a> says so.</p>
+
 <div class="note">
-  <strong>The short version:</strong> everything you type into Family Cards stays on your device. The game sends no names and no answers anywhere. It does send crash reports and counts of what happens in the game, like how many guesses were right, which cards were played and when a game started, tied to a random ID for your copy of the app, not to you. Apple handles payments, and RevenueCat keeps a record of which decks were bought. No ads, no tracking, no accounts.
+  <strong>The short version:</strong> everything you type into Family Cards stays on your device. The game sends no names and no answers anywhere. It does send crash reports and counts of what happens in the game, like how many guesses were right, which cards were played and when a game started, tied to a random ID for your copy of the app, not to you. Apple or Google Play handles payments, and RevenueCat keeps a record of which decks were bought. No ads, no tracking, no accounts.
 </div>
 
 <h2>What stays on your device</h2>
@@ -26,17 +28,17 @@
   <li>Your running totals — time played and questions answered</li>
   <li>Your family history, for the family stats page (from version 1.4.6): for each game, the date, the deck, who played and who won; for each question, who it was about, who guessed right, how long you talked about it and any 👍 or 👎. It keeps about your last 3,000 questions; the oldest games go first. The history itself is never sent anywhere: PostHog gets only the few counts about the stats page named <a href="#posthog">below</a>.</li>
   <li>A game you have not finished yet, and your settings, like the language and the dinner-time reminder</li>
-  <li>The Home Screen and Lock Screen widget shows a question with your players' names. It reads the names, the decks you own and the language from a space only the app and its widget share, on your device. If the widget crashes, it sends a crash report to Sentry, the same kind the app sends. The app later counts what was tapped on the widget in PostHog (which deck, which widget size, when “Next question” was tapped) and which widget sizes are on your screens, never a name.</li>
+  <li>The Home Screen widget (and on iPhone and iPad, the Lock Screen widget) shows a question with your players' names. It reads the names, the decks you own and the language from a space only the app and its widget share, on your device. If the widget crashes, it sends a crash report to Sentry, the same kind the app sends. The app later counts what was tapped on the widget in PostHog (which deck, which widget size, when “Next question” was tapped) and which widget sizes are on your screens, never a name.</li>
   <li>Tonight's card is a reminder the app sets on your device. Its text can show a player's name on the Lock Screen. You can turn it off in Settings.</li>
 </ul>
 <p>There is no account to create and no server holding a copy. Deleting the app deletes all of it.</p>
 
 <h2>What is sent, and to whom</h2>
-<p>Family Cards uses three services, plus TelemetryDeck in versions up to 1.4 (below). None of them receives anything you typed.</p>
+<p>Family Cards uses three services, plus TelemetryDeck in iPhone and iPad versions up to 1.4 (below). None of them receives anything you typed.</p>
 
 <h3>A random ID for your copy of the app</h3>
-<p>Each copy of Family Cards has its own ID: a long code of letters and numbers, like <code>6F9619FF-8B86-…</code>. It is not your name, your Apple Account or an advertising ID, and it says nothing about who you are. It is kept inside the app, so deleting the app deletes it.</p>
-<p>The app sends this ID to Sentry and PostHog (below), and versions up to 1.4 also send it to TelemetryDeck, so a crash can be matched with what happened in the game just before it. That is all it is for. We never use it to find out who you are, and it is never put in a feedback email.</p>
+<p>Each copy of Family Cards has its own ID: a long code of letters and numbers, like <code>6F9619FF-8B86-…</code>. It is not your name, your Apple Account, your Google account or an advertising ID, and it says nothing about who you are. It is kept inside the app, so deleting the app deletes it.</p>
+<p>The app sends this ID to Sentry and PostHog (below), and iPhone and iPad versions up to 1.4 also send it to TelemetryDeck, so a crash can be matched with what happened in the game just before it. That is all it is for. We never use it to find out who you are, and it is never put in a feedback email.</p>
 
 <h3>Sentry — crash reports</h3>
 <p>If the app crashes or hits an error, Sentry receives a technical report: what went wrong and where in the code, the app version, your iOS version, your device model, a few device facts such as free memory and language, the last few steps before the problem (for example which screen was open, or that a button was tapped), and your app's random ID. It never includes what anyone typed. This is used only to fix bugs. Sentry is set not to keep your IP address or your location. Sentry stores this data in the European Union. Their privacy policy is at <a href="https://sentry.io/privacy/" rel="noopener">sentry.io/privacy</a>.</p>
@@ -46,19 +48,19 @@
 <p>Every event carries your app's random ID and the time it happened, so events from one copy of the app can be put in order and matched with a crash report. Events also carry two counters that keep them in order (which time the app was opened, and the step within that time), and basic facts like the app version, iOS version, device model, screen size, language, time zone and whether the device is on Wi‑Fi. It never gets a name, an answer, or anything you typed.</p>
 <p>PostHog is set not to keep your IP address and not to work out your location from it, and it makes no profile of you. PostHog stores this data in the European Union (Frankfurt, Germany) and keeps it for one year. Their privacy policy is at <a href="https://posthog.com/privacy" rel="noopener">posthog.com/privacy</a>.</p>
 
-<h3>TelemetryDeck — usage counts in versions up to 1.4</h3>
-<p>Versions of Family Cards up to 1.4 send the same kinds of usage events to TelemetryDeck: version 1.4 sends them to both TelemetryDeck and PostHog, and earlier versions to TelemetryDeck only. From version 1.4.1 on, the App Store app sends them to PostHog only, and nothing to TelemetryDeck.</p>
+<h3>TelemetryDeck — usage counts in iPhone and iPad versions up to 1.4</h3>
+<p>iPhone and iPad versions of Family Cards up to 1.4 send the same kinds of usage events to TelemetryDeck: version 1.4 sends them to both TelemetryDeck and PostHog, and earlier versions to TelemetryDeck only. From version 1.4.1 on, the App Store app sends them to PostHog only, and nothing to TelemetryDeck. The Android app has never used TelemetryDeck.</p>
 <p>Each event also carries a scrambled device code that TelemetryDeck makes itself and scrambles again on its servers, so we cannot match it to your device. The one event that marks the app opening also carries your app's random ID, so it can be matched with a crash report. Events carry two counters that keep events in order (which time the app was opened, and the step within that time), and basic facts like the app version, iOS version and device model. TelemetryDeck does not store IP addresses, and it stores data in the European Union. Their privacy policy is at <a href="https://telemetrydeck.com/privacy/" rel="noopener">telemetrydeck.com/privacy</a>.</p>
 
 <h3>RevenueCat — purchases</h3>
-<p>Some decks cost money. Apple handles the payment: we never see your card, your Apple Account or your name. RevenueCat checks with Apple which decks were bought, so they unlock on your devices and Restore purchases works.</p>
+<p>Some decks cost money. On iPhone and iPad, Apple handles the payment: we never see your card, your Apple Account or your name. RevenueCat checks with Apple which decks were bought, so they unlock on your devices and Restore purchases works.</p>
 <p>RevenueCat gives your copy of the app an anonymous customer ID (it starts with <code>$RCAnonymousID:</code>). Under that ID it keeps which decks were bought and when, and Apple's receipt for them. RevenueCat's code also sends basic facts like the app version, iOS version, device model, store country, language, and the ID iOS gives to all apps from one maker. There is no account and no login. RevenueCat stores this data in the United States. Their privacy policy is at <a href="https://www.revenuecat.com/privacy/" rel="noopener">revenuecat.com/privacy</a>.</p>
 
 <h2>When you email us</h2>
 <p>Settings has a <strong>Send feedback</strong> button. It opens your own mail app with a new email to <a href="mailto:yako@yako.dev">yako@yako.dev</a>. The app sends nothing by itself: you see the whole email first, you can change or delete any line, and nothing goes anywhere unless you tap Send.</p>
 <p>Under your message, the email has a few lines that answer our first questions:</p>
 <ul>
-  <li>The app version, your iOS version and your device model</li>
+  <li>The app version, your iOS or Android version and your device model</li>
   <li>The app's language and your region</li>
   <li>Which decks you own</li>
   <li>Your RevenueCat customer ID, so we can check your purchases</li>
@@ -70,21 +72,32 @@
 <ul>
   <li>Player names — not to Sentry, not to TelemetryDeck, not to PostHog, not to RevenueCat, not anywhere</li>
   <li>The answers anyone gives during a game</li>
-  <li>Your photos, contacts, location, microphone, or camera — the app never reads or sends any of them. From version 1.4.3, Save Image asks to add a picture you share, like the final scores, to your photos: it can only add pictures there and never sees the ones you have</li>
+  <li>Your photos, contacts, location, microphone, or camera — the app never reads or sends any of them. On iPhone and iPad, from version 1.4.3, Save Image asks to add a picture you share, like the final scores, to your photos: it can only add pictures there and never sees the ones you have</li>
   <li>Your name, email address, or phone number — unless you choose to email us yourself</li>
 </ul>
 <p>If you share the scores, a question or your family stats, for example in Messages or to your Instagram Story, the picture goes only where you choose to send it. A picture can show a grown-up player's name as you typed it; from version 1.4.6, kids always show as their emoji. The stats picture shows the question you talked about longest and your totals (time played, questions and games).</p>
+
+<h2 id="android">Family Cards on Android</h2>
+<p>The Android app keeps the same things on your device and uses the same services as the iPhone and iPad app: Sentry, PostHog and RevenueCat, with the same privacy settings. Where this page says “iOS version”, on Android read “Android version”. These are the differences:</p>
+<ul>
+  <li><strong>Payments.</strong> Google Play handles the payment: we never see your card, your Google account or your name. RevenueCat checks with Google Play which decks were bought, so they unlock and Restore purchases works. Under your anonymous customer ID it keeps which decks were bought and when, and Google Play's record of the purchase. RevenueCat's code also sends basic facts like the app version, Android version, device maker and model, store country and language.</li>
+  <li><strong>Usage counts.</strong> PostHog gets the same events, with basic facts like the app version, Android version, device maker and model, screen size, language and time zone.</li>
+  <li><strong>No advertising ID.</strong> The app never reads the Android advertising ID, and it removes the permission to read it that one of its libraries would otherwise add.</li>
+  <li><strong>Backups.</strong> Player names, scores, settings and your app's random ID are kept out of Android's backup and out of moving to a new phone. A backup or a new phone does not get them, and a new install starts fresh with a new random ID. (PostHog still gets the counts and choices described above, never a name.) Decks you bought come back with Restore purchases.</li>
+  <li><strong>Notifications.</strong> The app asks to send you notifications only when you turn on Tonight's card. The reminders are set on your device; none come from a server.</li>
+  <li><strong>Pictures.</strong> When you share the scores or a question, the app makes the picture in its own storage and hands it to the app you pick. It never asks for access to your photos or files.</li>
+</ul>
 
 <h2>Tracking and advertising</h2>
 <p>Family Cards does not track you. There are no ads, no advertising identifiers, no third-party ad networks, and no data is shared with data brokers or used to build a profile of you. The app never shows the “Ask App Not to Track” prompt, because there is nothing to ask about.</p>
 
 <h2>Children</h2>
-<p>Family Cards is made for families to play together, and children are expected to use it. The app never asks anyone, of any age, for personal information, and nothing typed in the game leaves the device. There is no chat, no messaging, no user accounts, no user-generated content that leaves the device, and no way for anyone outside the room to contact a player through the game. Purchases go through Apple, so parental controls like Ask to Buy work as usual.</p>
+<p>Family Cards is made for families to play together, and children are expected to use it. The app never asks anyone, of any age, for personal information, and nothing typed in the game leaves the device. There is no chat, no messaging, no user accounts, no user-generated content that leaves the device, and no way for anyone outside the room to contact a player through the game. Purchases go through Apple or Google Play, so their parental controls, like Ask to Buy, work as usual.</p>
 
 <h2>Your rights</h2>
 <p>Player names, scores, your family history and everything else in the game are stored only on your device. To remove them, delete the app. The counts PostHog already has, like a game's number of right guesses, stay under your app's random ID (below).</p>
 <p>Crash reports and usage counts are tied to your app's random ID, not to you, and we never look them up by your name or email. Deleting the app deletes the ID.</p>
-<p>For your purchase record, email us your RevenueCat customer ID (Send feedback adds it for you). We can tell you what is stored under it, or delete it. Deleting it does not take away decks you bought: Restore purchases brings them back from Apple.</p>
+<p>For your purchase record, email us your RevenueCat customer ID (Send feedback adds it for you). We can tell you what is stored under it, or delete it. Deleting it does not take away decks you bought: Restore purchases brings them back from Apple or Google Play.</p>
 <p>We keep your emails only as long as we need them to help you. Ask, and we will delete them.</p>
 <p>If you would rather the crash and usage reports were not sent at all, email us and we will explain your options for the version you are running.</p>
 
